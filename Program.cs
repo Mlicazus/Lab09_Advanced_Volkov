@@ -64,7 +64,7 @@
 
 // void WorkingWithMassif(int[] massif)
 // {
-//     int sum = 0;
+//     double sum = 0;
 //     int max = massif[0];
 //     int min = massif[0];
 //     for (int i = 0; i < massif.Length; i++)
@@ -80,7 +80,7 @@
 //         }
 //     }
 //     Console.WriteLine($"Сумма элементов: {sum}");
-//     Console.WriteLine($"Среднее значение элементов: {(sum / massif.Length)}");
+//     Console.WriteLine($"Среднее значение элементов: {(sum / massif.Length):N2}");
 //     Console.WriteLine($"Максимальный элемент: {max}");
 //     Console.WriteLine($"Минимальный элемент: {min}");
 // }
@@ -103,3 +103,58 @@
 // }
 // System.Console.WriteLine();
 // Console.WriteLine($"Массив: {string.Join(", ", massif)}");
+
+// Итоговая задача. Результаты тренировок
+
+System.Console.Write("Сколько результатов? ");
+int result = int.Parse(System.Console.ReadLine());
+int[] massif = new int[result];
+void methodPrint(int[] massif)
+{
+    for (int i = 0; i < massif.Length; i++)
+    {
+        System.Console.Write($"Результат {i + 1}: ");
+        massif[i] = int.Parse(System.Console.ReadLine());
+
+    }
+    System.Console.WriteLine($"Порог: {massif[massif.Length - 1]}");
+    System.Console.WriteLine();
+    System.Console.WriteLine("Результаты:");
+    for (int j = 0; j < massif.Length; j++)
+    {
+        System.Console.WriteLine($"{j + 1}: {massif[j]} ");
+
+    }
+}  
+System.Console.WriteLine();
+void methodResult(int[] massif)
+{
+    double sum = 0;
+    int max = massif[0];
+    int min = massif[0];
+    int count = 0;
+    foreach (int n in massif)
+    {
+        sum += n;
+        if (n > max)
+        {
+            max = n;
+        }
+        if (n < min)
+        {
+            min = n;
+        }
+        if (n >= 17)
+        {
+            count++;
+        }
+    }
+    double average = sum / massif.Length;
+    System.Console.WriteLine();
+    System.Console.WriteLine($"Среднее: {average:N2}");
+    System.Console.WriteLine($"Лучший результат: {max}");
+    System.Console.WriteLine($"Худший результат: {min}");
+    System.Console.WriteLine($"Результатов не ниже 17: {count}");
+}
+methodPrint(massif);
+methodResult(massif);
