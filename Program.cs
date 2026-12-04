@@ -91,13 +91,15 @@
 
 // // Потому что 0 больше любого отрицательного числа
 
-// Шаг 9. Ввод с клавиатуры
+// // Шаг 9. Ввод с клавиатуры
 
-Console.Write("Напишите размер массива: ");
-int size = int.Parse(Console.ReadLine());
-int[] massif = new int[size];
-for (int i = 0; i < size; i++)
-{
-    massif[i] = i + 1;
-}
-Console.WriteLine(string.Join(", ", massif));
+// Console.Write("Напишите размер массива: ");
+// int size = int.Parse(Console.ReadLine());
+// int[] massif = new int[size];
+// for (int i = 0; i < size; i++)
+// {
+//     System.Console.Write($"Элемент {i + 1}: ");
+//     massif[i] = int.Parse(System.Console.ReadLine());
+// }
+// System.Console.WriteLine();
+// Console.WriteLine($"Массив: {string.Join(", ", massif)}");
